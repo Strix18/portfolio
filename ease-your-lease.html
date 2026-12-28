@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ease Your Lease case study, Ishaan Juyal</title>
+<meta name="description" content="How I designed a home rental app for Delhi NCR and directed its build: decisions, engineering problems and results.">
+<meta property="og:title" content="Ease Your Lease case study, Ishaan Juyal">
+<meta property="og:description" content="How I designed a home rental app for Delhi NCR and directed its build: decisions, engineering problems and results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaanjuyal.com/ease-your-lease.html">
+<meta property="og:image" content="https://ishaanjuyal.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I find what trips people up, then ship the fix. Ishaan Juyal, product designer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ishaanjuyal.com/ease-your-lease.html">
+<meta name="theme-color" content="#fbf0ee">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rethink.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="case eyl">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+<a class="name" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Ishaan Juyal</a>
+<a href="index.html#work">Work</a>
+<a href="index.html#about">About</a>
+<a href="Ishaan%20Juyal%20Resume.pdf">Resume</a>
+<a href="mailto:ishaanjuyal2000@gmail.com">Email me</a>
+</nav>
+<header>
+<h1>Renting a home without the surprises</h1>
+<p>Ease Your Lease is a zero brokerage rental platform for Delhi NCR. People find a home, book a viewing, pay to reserve it, send documents and get help after moving in, all in one app.</p>
+<div class="row"><a class="go" href="https://play.google.com/store/apps/details?id=in.easeyourlease.app"><span>Get the Android app</span></a><a class="go" href="https://easeyourlease.in"><span>Visit the website</span></a></div>
+</header>
+<main id="main">
+<section><dl class="facts">
+<div><dt>My role</dt><dd>Co-founder and CTO: product design, build direction and testing</dd></div>
+<div><dt>Live</dt><dd>Android app, website, tenant and admin dashboards</dd></div>
+<div><dt>In development</dt><dd>iOS app in SwiftUI</dd></div>
+<div><dt>Built with</dt><dd>Kotlin, Jetpack Compose, Supabase, Postgres, TypeScript, Razorpay</dd></div>
+</dl></section>
+<section>
+<h2>What had to be clear</h2>
+<p>Renting here often means paying a broker, seeing a price that leaves things out, and calling people for every step after that. I wanted three things to be clear at every point: what the home costs, whether it’s really available, and what happens next.</p>
+</section>
+<section><div class="phones">
+<figure><img src="img/app-home.webp" width="600" height="1298" alt="App home with search, a featured home and neighbourhoods"><figcaption>Browsing needs no account. Sign-in comes when someone books.</figcaption></figure>
+<figure><img src="img/app-listing.webp" width="600" height="1298" alt="A listing with rent, booking amount and details"><figcaption>The amount to book today sits beside the monthly rent.</figcaption></figure>
+<figure><img src="img/app-costs.webp" width="600" height="1298" alt="Full cost breakdown for a home"><figcaption>Every payment is listed in the order it’s due.</figcaption></figure>
+</div></section>
+<section>
+<h2>Decisions I’d defend</h2>
+<div class="cols two">
+<div><h3>Show all the money before asking for any</h3><p>Each listing separates what’s paid today, before moving in and every month after. Maintenance is labelled separately.</p></div>
+<div><h3>Say when nothing was charged</h3><p>If checkout is closed or a payment fails, the app says so and shows how long the home is still held.</p></div>
+<div><h3>Let people look around first</h3><p>Browsing and saving need no account. After signing in to book, people return to the same home.</p></div>
+<div><h3>Always show the next step</h3><p>One tracker runs from documents to moving in. A step is only marked done when every step before it is done.</p></div>
+</div>
+</section>
+<section>
+<h2>Problems and what fixed them</h2>
+<div class="prob"><h3>Two people, one home</h3><p><b>What could go wrong</b>Two people pay for the same home at the same time.</p><p><b>What we did</b>The server holds the home for 10 minutes before payment starts, and confirms the booking after it.</p></div>
+<div class="prob"><h3>Two sources of truth</h3><p><b>What could go wrong</b>Homes are edited on the website while bookings change the database. A missed update leaves the app showing old details.</p><p><b>What we did</b>Each edit syncs at once, and everything is checked again every 15 minutes. A reserved home is never overwritten.</p></div>
+<div class="prob"><h3>Filters that vanished</h3><p><b>What went wrong</b>People lost their filters after opening a home and going back. <a href="index.html">Try the bug yourself</a>.</p><p><b>What we did</b>Opening a home saved it to the same storage the filters listened to. Now they react only to their own changes.</p></div>
+<div class="prob"><h3>A slow first moment</h3><p><b>What went wrong</b>Opening a home felt slow. The first frames took 75 to 80 ms on a Pixel 10a.</p><p><b>What we did</b>I had it measured, fixed and measured again. They now take 9 to 31 ms.</p></div>
+<div class="prob"><h3>Fields behind the keyboard</h3><p><b>What went wrong</b>On sign-in and sign-up, the keyboard covered the box people were typing in.</p><p><b>What we did</b>The photos shrink to a strip when the keyboard opens, and the form scrolls the active box into view.</p></div>
+<div class="prob"><h3>No password to reset</h3><p><b>What went wrong</b>People who joined with Google never had a password, so changing one made no sense to them.</p><p><b>What we did</b>We first let them set one in the app, then replaced that with one button that emails a link to choose a password.</p></div>
+</div>
+</section>
+<section>
+<h2>Getting found</h2>
+<p>We started on search on 30 October 2026, with an audit, clearer titles, structured data and local guides on topics such as police verification and rent agreements.</p>
+<div class="scroll" style="margin-top:22px"><table><thead><tr><th scope="col">Website visitors from</th><th scope="col">October</th><th scope="col">November</th><th scope="col">1 to 27 December</th></tr></thead>
+<tbody><tr><th scope="row">Search engines</th><td>35</td><td>204</td><td>296</td></tr><tr><th scope="row">ChatGPT, Gemini and other AI</th><td>4</td><td>18</td><td>20</td></tr></tbody></table></div>
+<p class="meta" style="margin-top:16px">From PostHog, without test accounts. These are early numbers from a small base.</p>
+<p>As of our November review, most of these visits went to guides, not homes. Moving a reader from a guide to a home is the next job.</p>
+<p>AI answers show the same split. On 29 December, Google’s AI Mode cited us in 5 of 6 questions about how renting works, and in none of 6 about where to rent. <a href="index.html#answers">See the questions</a>.</p>
+</section>
+<section>
+<h2>How I work</h2>
+<p>I write the goal, the rules and what mustn’t change. I review the result against them, then test it on a real phone. If something’s off, it goes back with a screenshot, a measurement or exact steps.</p>
+<p>It’s built with the help of Claude Code. The product code is private, so I’m happy to walk through it on a call.</p>
+</section>
+<section class="next"><a class="go" style="margin:0" href="spur-home.html">Next: a new first screen for Spur</a></section>
+</main>
+<footer>
+<h2>Have something confusing? Send it over.</h2>
+<a class="mail" href="mailto:ishaanjuyal2000@gmail.com">ishaanjuyal2000@gmail.com</a>
+<div class="row"><a href="https://www.linkedin.com/in/ishaan-juyal-91136b8b/">LinkedIn</a><a href="https://github.com/Strix18">GitHub</a><a href="https://www.figma.com/design/nEohRrZF0YX0TtB7rtlmZV/Portfolio?node-id=1-2">Figma</a><a href="Ishaan%20Juyal%20Resume.pdf">Resume (PDF)</a></div>
+</footer>
+<script src="desk.js"></script>
+</body>
+</html>

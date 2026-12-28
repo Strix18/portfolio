@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SteadyTap, Ishaan Juyal</title>
+<meta name="description" content="An MCP server that lets AI agents use an Android phone without tapping the wrong thing when the screen moves.">
+<meta property="og:title" content="SteadyTap, Ishaan Juyal">
+<meta property="og:description" content="An MCP server that lets AI agents use an Android phone without tapping the wrong thing when the screen moves.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaanjuyal.com/steadytap.html">
+<meta property="og:image" content="https://ishaanjuyal.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I find what trips people up, then ship the fix. Ishaan Juyal, product designer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ishaanjuyal.com/steadytap.html">
+<meta name="theme-color" content="#0c1521">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rethink.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="case tapcase">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+<a class="name" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Ishaan Juyal</a>
+<a href="index.html#work">Work</a>
+<a href="index.html#about">About</a>
+<a href="Ishaan%20Juyal%20Resume.pdf">Resume</a>
+<a href="mailto:ishaanjuyal2000@gmail.com">Email me</a>
+</nav>
+<header>
+<h1>Stopping AI agents from tapping the wrong thing</h1>
+<p>SteadyTap is an MCP server that lets an AI agent use an Android phone. Before every tap it reads the screen again and finds the same button, in case it moved.</p>
+<div class="row"><a class="go" href="https://github.com/Strix18/steadytap"><span>See the code</span></a></div>
+</header>
+<main id="main">
+<section class="split">
+<div><h2>The gap between looking and tapping</h2>
+<p>An agent reads the screen, thinks for a few seconds, then taps a position. If the list scrolled or a banner appeared, that position now belongs to something else.</p>
+<p>SteadyTap looks for the element by its name, id and type. If it’s gone, or two look the same, it doesn’t tap and says why.</p></div>
+<figure class="fig"><svg viewBox="0 0 640 330" role="img" aria-label="Two phones after a list moved. The old position lands on the wrong row. SteadyTap finds the right row again.">
+<g font-family="Rethink,sans-serif" font-size="19" fill="#000">
+<rect x="20" y="14" width="250" height="300" rx="28" fill="#fff"/><rect x="370" y="14" width="250" height="300" rx="28" fill="#fff"/>
+<g id="r"><rect x="36" y="34" width="218" height="54" rx="14" fill="#ffffff"/><text x="54" y="67">Display</text>
+<rect x="36" y="98" width="218" height="54" rx="14" fill="#ffffff"/><text x="54" y="131">Sound</text>
+<rect x="36" y="162" width="218" height="54" rx="14" fill="#eacde6"/><text x="54" y="195" font-weight="650">Battery</text>
+<rect x="36" y="226" width="218" height="54" rx="14" fill="#ffffff"/><text x="54" y="259">Storage</text></g>
+<use href="#r" x="350"/>
+<circle cx="206" cy="125" r="17" fill="none" stroke="#e7652c" stroke-width="5"/><path d="m199 118 14 14m0-14-14 14" stroke="#e7652c" stroke-width="4"/>
+<circle cx="556" cy="189" r="17" fill="none" stroke="#c64e9a" stroke-width="5"/><path d="m548 189 6 6 11-12" fill="none" stroke="#c64e9a" stroke-width="4"/>
+</g></svg><figcaption>Asked to open Battery after the list moved. The old position lands on Sound.</figcaption></figure>
+</section>
+<section>
+<h2>Built for a phone that matters</h2>
+<div class="cols">
+<div><h3>A person approves risky taps</h3><p>Pay, delete and send need a yes from a human. The agent can’t approve them itself. The check reads the wording, so it can miss one.</p></div>
+<div><h3>Passwords stay private</h3><p>Password fields are hidden from the agent, and it can’t type into them.</p></div>
+<div><h3>Silent failures get reported</h3><p>If a tap changes nothing, the agent is told, so it doesn’t assume it worked.</p></div>
+</div>
+</section>
+<section>
+<h2>What the test showed</h2>
+<p>On a Pixel 10a, I read the Settings screen, scrolled the list a little, then tapped each of four rows. Tapping the old positions opened the right page 0 times out of 4. SteadyTap got 4 out of 4.</p>
+<p>It’s a small test and the list was moved on purpose, so it shows that recovery works, not how often lists move in real use. It’s also slow, at about 7.5 seconds a tap. Making it faster is the next job.</p>
+</section>
+<section>
+<h2>How it was made</h2>
+<p>TypeScript, the Model Context Protocol and adb. I set the goal and the safety rules and tested it on my own phone. Built with the help of Claude Code.</p>
+</section>
+<section class="next"><a class="go" style="margin:0" href="crawlgap.html">Next: Crawlgap</a></section>
+</main>
+<footer>
+<h2>Have something confusing? Send it over.</h2>
+<a class="mail" href="mailto:ishaanjuyal2000@gmail.com">ishaanjuyal2000@gmail.com</a>
+<div class="row"><a href="https://www.linkedin.com/in/ishaan-juyal-91136b8b/">LinkedIn</a><a href="https://github.com/Strix18">GitHub</a><a href="https://www.figma.com/design/nEohRrZF0YX0TtB7rtlmZV/Portfolio?node-id=1-2">Figma</a><a href="Ishaan%20Juyal%20Resume.pdf">Resume (PDF)</a></div>
+</footer>
+<script src="desk.js"></script>
+</body>
+</html>

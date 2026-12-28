@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crawlgap, Ishaan Juyal</title>
+<meta name="description" content="A site audit that shows what search and AI crawlers miss when they read a page without running its scripts.">
+<meta property="og:title" content="Crawlgap, Ishaan Juyal">
+<meta property="og:description" content="A site audit that shows what search and AI crawlers miss when they read a page without running its scripts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishaanjuyal.com/crawlgap.html">
+<meta property="og:image" content="https://ishaanjuyal.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I find what trips people up, then ship the fix. Ishaan Juyal, product designer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ishaanjuyal.com/crawlgap.html">
+<meta name="theme-color" content="#ffff01">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rethink.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="case crawl">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+<a class="name" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Ishaan Juyal</a>
+<a href="index.html#work">Work</a>
+<a href="index.html#about">About</a>
+<a href="Ishaan%20Juyal%20Resume.pdf">Resume</a>
+<a href="mailto:ishaanjuyal2000@gmail.com">Email me</a>
+</nav>
+<header>
+<h1>What does an AI crawler see on your site?</h1>
+<p>Google runs a page’s scripts. Many other crawlers, including several used by AI assistants, mostly don’t. Crawlgap reads each page both ways and lists what goes missing.</p>
+<div class="row"><a class="go" href="https://github.com/Strix18/crawlgap"><span>See the code</span></a></div>
+</header>
+<main id="main">
+<section class="split">
+<div><h2>I tried it on our own site first</h2>
+<p>I ran it on 55 pages of Ease Your Lease. Crawlers weren’t blocked, but the page listing every home had 16 links that weren’t in its HTML.</p>
+<p>All 16 home pages and all 18 articles got their structured data from a script.</p></div>
+<figure class="fig"><svg viewBox="0 0 640 292" role="img" aria-label="Structured data added only by scripts: 39. Links added only by scripts: 22. Pages missing from the sitemap: 11. Less than half the text in the HTML: 1"><g font-family="Rethink,sans-serif" font-size="19" fill="#000"><text x="0" y="19">Structured data added only by scripts</text><rect x="0" y="30" width="397" height="24" rx="5" fill="#000"/><text x="409" y="49" font-weight="650">39</text><text x="0" y="97">Links added only by scripts</text><rect x="0" y="108" width="224" height="24" rx="5" fill="#000"/><text x="236" y="127" font-weight="650">22</text><text x="0" y="175">Pages missing from the sitemap</text><rect x="0" y="186" width="112" height="24" rx="5" fill="#000"/><text x="124" y="205" font-weight="650">11</text><text x="0" y="253">Less than half the text in the HTML</text><rect x="0" y="264" width="10" height="24" rx="5" fill="#000"/><text x="22" y="283" font-weight="650">1</text></g></svg><figcaption>Pages affected, out of 55, on 28 December 2026.</figcaption></figure>
+</section>
+<section>
+<h2>The check that fooled me</h2>
+<p>Searching an article’s HTML for structured data finds a match, so the page looks fine. But the match is inside a script that builds the data later. Crawlgap reads the page the way a crawler does, so it reports the gap.</p>
+</section>
+<section>
+<h2>The tool was wrong too</h2>
+<p>On two other sites it reported missing text and headings that were really there. I traced both mistakes to the tool, fixed them and added tests. All 21 pass.</p>
+</section>
+<section>
+<h2>No score, on purpose</h2>
+<p>A score tells you how to feel. Each finding names the page, what was seen and what to change.</p>
+</section>
+<section class="next"><a class="go" style="margin:0" href="ease-your-lease.html">Next: Ease Your Lease</a></section>
+</main>
+<footer>
+<h2>Have something confusing? Send it over.</h2>
+<a class="mail" href="mailto:ishaanjuyal2000@gmail.com">ishaanjuyal2000@gmail.com</a>
+<div class="row"><a href="https://www.linkedin.com/in/ishaan-juyal-91136b8b/">LinkedIn</a><a href="https://github.com/Strix18">GitHub</a><a href="https://www.figma.com/design/nEohRrZF0YX0TtB7rtlmZV/Portfolio?node-id=1-2">Figma</a><a href="Ishaan%20Juyal%20Resume.pdf">Resume (PDF)</a></div>
+</footer>
+<script src="desk.js"></script>
+</body>
+</html>
