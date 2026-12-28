@@ -5,6 +5,7 @@ Plain HTML, CSS and a little JavaScript. No build step.
 - `index.html`: home page, with a playable copy of a real app bug (`demo.js`)
 - `names.js`: which rental brands Google’s AI Mode named, from 12 real questions
 - `catch.js`: Butterfingers, a small neural network that learns to catch in the browser
+- `reel.js` and `reel.css`: three short looping films made from the EYL, Unicaa and Nofficcion screens
 - `desk.js`: the bouncing ball, the flipping sheets and the timeline
 - `ease-your-lease.html`, `spur-home.html`, `steadytap.html`, `crawlgap.html`: case studies
 
