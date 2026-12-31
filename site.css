@@ -375,6 +375,7 @@ html:not(.js) .line{display:none}
 table{border-collapse:collapse;width:100%;max-width:940px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:14px 20px 14px 0;border-bottom:2px solid var(--line);vertical-align:top}
 thead th{color:var(--ink-2);font-weight:500}tbody th{font-weight:700}
+.homewalk{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:clamp(28px,4.5vw,76px);align-items:center;margin-right:calc(-1*var(--pad))}.homewalk+.homewalk{margin-top:clamp(48px,6vw,90px)}.homewalk img{width:100%;border:2px solid var(--ink);border-right:0;border-radius:10px 0 0 10px}.homewalk .go{margin-top:20px}.homewalk h3{margin:0 0 12px}
 .compare{position:relative;margin:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden;--at:50%}
 .compare img{width:100%}
 .compare .b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--at))}
@@ -397,6 +398,7 @@ thead th{color:var(--ink-2);font-weight:500}tbody th{font-weight:700}
  .s4>div:nth-child(2){order:0}
  .u-text,.n-top,.n-now,.c-floor,.n-head,.n-body,.n-foot{grid-template-columns:minmax(0,1fr)}.n-body{align-items:start}.n-say{min-height:0}.c-top{grid-template-columns:minmax(0,1fr) minmax(0,260px)}
  .wide{margin:44px -60px 0 34px}
+ .homewalk{grid-template-columns:minmax(0,1fr);gap:22px;margin-right:0}.homewalk img{border-right:2px solid var(--ink);border-radius:10px}
  .more{grid-template-columns:1fr}.more a{min-height:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 40px;align-items:center}.more a>div:last-child{align-self:center}.art{margin:0;min-height:260px}
  .line a span{display:none}
 }
