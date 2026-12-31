@@ -1,4 +1,4 @@
-// Which rental brands Google's AI Mode named or cited, one run per question on 29 December 2026.
+// Which rental brands Google's AI Mode named or cited, one run per question.
 (() => {
   const root = document.querySelector(".names"); if (!root) return;
   const BRANDS = [["Housing", "Housing<wbr>.com"], ["NoBroker", "No<wbr>Broker"], ["MagicBricks", "Magic<wbr>Bricks"], ["99acres", "99acres"], ["EYL", "Ease Your Lease"]];
