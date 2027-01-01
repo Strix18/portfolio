@@ -444,3 +444,13 @@ thead th{color:var(--ink-2);font-weight:500}tbody th{font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.moved .old,.moved .hit{opacity:1}}
 /* very wide screens: text grows with the page instead of leaving gaps */
 @media(min-width:1800px){html{font-size:min(.89vw,24px)}body{font-size:min(1vw,27px)}}
+.fix{display:grid;grid-template-columns:minmax(0,var(--a,1fr)) minmax(0,var(--b,1fr));gap:26px clamp(28px,4vw,64px);align-items:start;margin-top:clamp(64px,8vw,124px)}
+.fix h3,.fix .why{grid-column:1/-1}.fix h3{font-size:clamp(1.7rem,3vw,2.7rem);line-height:1.05;margin:0;max-width:24ch}
+.fix figure{margin:0}.fix figure>div{position:relative}.fix img{display:block;width:100%;background:#fff;border-radius:10px}
+.fix .was img{box-shadow:0 0 0 1px var(--line)}.fix .now img{box-shadow:0 0 0 2px var(--ink)}
+.fix figcaption{margin-top:16px;max-width:46ch}.fix figcaption b{display:block}
+.fix i{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);min-height:26px;translate:-50% -50%;rotate:-3deg;border:4px solid var(--ball);border-radius:50%;pointer-events:none}
+.fix .why{font-size:1.28rem;line-height:1.5;max-width:56ch;margin:0}.fix .why b{margin-right:.35em}
+@media (min-width:761px){.fix:not(.f-team){grid-template-rows:auto auto 1fr}.fix:not(.f-team) .why{grid-column:1}.fix:not(.f-team) .now{grid-column:2;grid-row:2/span 2}}
+.f-connect{--a:1.55fr;--b:1fr}.f-zeros{--a:1.4fr;--b:1fr}.f-team{grid-template-columns:minmax(0,1fr)}.f-team figure{max-width:1180px}.also{margin-top:clamp(56px,6vw,90px)}
+@media (max-width:760px){.fix{grid-template-columns:minmax(0,1fr)}.fix i{border-width:3px;min-height:18px}}
