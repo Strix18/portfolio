@@ -222,15 +222,15 @@
   const maps = $$(".n-dash img"), kinds = $$(".n-dash button");
   kinds.forEach((b, i) => b.addEventListener("click", () => { maps.forEach((m, j) => { m.hidden = i !== j; m.alt = i === j ? b.dataset.alt : ""; }); kinds.forEach((k, j) => k.setAttribute("aria-pressed", i === j)); }));
 
-  // The camera film plays while it is on screen, and a click pauses it
-  const film = $(".n-film"), vid = film && $("video", film), playBtn = film && $("button", film);
-  if (film) {
+  // The app and camera films play while they are on screen, and a click pauses them
+  $$(".n-phone, .n-film").forEach((film) => {
+    const vid = $("video", film), playBtn = $("button", film);
     let paused = calm;
     const show = () => { film.classList.toggle("on", !vid.paused); playBtn.setAttribute("aria-label", vid.paused ? "Play video" : "Pause video"); };
     vid.addEventListener("play", show); vid.addEventListener("pause", show);
     playBtn.addEventListener("click", () => { paused = !vid.paused; paused ? vid.pause() : vid.play().catch(show); });
     new IntersectionObserver(([e]) => { e.isIntersecting ? paused || vid.play().catch(show) : vid.pause(); }, { threshold: .4 }).observe(film);
-  }
+  });
 
   // Live, Playback, Day, Night: moves on by itself until someone picks one
   const track = $(".n-track"), modes = $$(".n-track li button");
